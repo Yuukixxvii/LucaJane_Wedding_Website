@@ -239,8 +239,30 @@ export default function Rsvp() {
   // }, []);
 
   return (
-    <section className="py-40 px-4 sm:px-6 lg:px-8 text-center bg-[#efe1c6]/90">
-      <div className="max-w-xl mx-auto">
+    <section className="relative overflow-hidden py-40 px-4 sm:px-6 lg:px-8 text-center bg-[#efe1c6]">
+      {/* PAPER GRAIN */}
+      <div className="absolute inset-0 opacity-[0.05] bg-[radial-gradient(#000_0.5px,transparent_0.5px)] bg-[size:10px_10px]" />
+
+      {/* CANDLE GLOW TOP LEFT */}
+      <div className="absolute top-0 left-0 w-[400px] h-[400px] bg-amber-200/30 blur-3xl rounded-full pointer-events-none" />
+
+      {/* CANDLE GLOW BOTTOM RIGHT */}
+      <div className="absolute bottom-0 right-0 w-[350px] h-[350px] bg-orange-300/20 blur-3xl rounded-full pointer-events-none" />
+      {/* FLOATING DUST PARTICLES */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        {[...Array(20)].map((_, i) => (
+          <span
+            key={i}
+            className="absolute w-1 h-1 bg-amber-700/40 rounded-full animate-pulse"
+            style={{
+              top: `${Math.random() * 100}%`,
+              left: `${Math.random() * 100}%`,
+              animationDelay: `${Math.random() * 5}s`,
+            }}
+          />
+        ))}
+      </div>
+      <div className="relative z-10 max-w-xl mx-auto bg-[#f3e7cf]/75 backdrop-blur-[2px] border border-[#c7a97b] shadow-[0_10px_40px_rgba(0,0,0,0.18)] rounded-[2rem] p-8">
         {adminBlocked && (
           <div className="mb-6 bg-red-500/20 border border-red-400 text-red-200 p-3 rounded-xl">
             Admin is not allowed to submit RSVP 🚫
@@ -282,10 +304,13 @@ export default function Rsvp() {
         <h2 className="text-3xl sm:text-4xl font-semibold mb-2 text-white">
           RSVP
         </h2>
+        <p className="text-[#8b6a3f] tracking-[0.4em] uppercase text-xs mb-3">
+          XXV • VI • MMXXVI
+        </p>
         <div className="flex items-center justify-center gap-4 my-2">
           <div className="h-px w-20 bg-[#8b6a3f]" />
 
-          <span className="text-[#8b6a3f] text-xl">✦</span>
+          <span className="text-[#8b6a3f] text-2xl">❦</span>
 
           <div className="h-px w-20 bg-[#8b6a3f]" />
         </div>
@@ -480,7 +505,7 @@ export default function Rsvp() {
           <button
             type="submit"
             disabled={loading}
-            className="bg-[#6b3e2e] border-black text-gray-700 hover:bg-[#8a533d] disabled:opacity-50 transition-all duration-300 text-white py-3 rounded-xl font-medium mt-2"
+            className="relative overflow-hidden bg-gradient-to-b from-[#7a4632] to-[#4a2418] border border-[#2e120b] shadow-[0_8px_25px_rgba(0,0,0,0.25)] hover:scale-[1.02] disabled:opacity-50 transition-all duration-300 text-white py-3 rounded-full font-medium mt-2 tracking-wide"
           >
             {loading ? "Submitting..." : "Submit RSVP"}
           </button>
