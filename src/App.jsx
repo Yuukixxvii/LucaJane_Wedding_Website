@@ -115,13 +115,15 @@ function AppContent() {
   const hidePetals = location.pathname === "/admin";
 
   return (
-    <div className="bg-[#efe1c6]/90 min-h-screen text-stone-800 overflow-x-hidden">
+    <div className="bg-[#efe1c6]/90 min-h-screen flex flex-col text-stone-800 overflow-x-hidden">
       <MusicPlayer />
       <Navbar />
 
       {!hidePetals && <FloatingPetals />}
 
-      <AnimatedRoutes />
+      <main className="flex-1">
+        <AnimatedRoutes />
+      </main>
       <ScrollToTop />
       <Footer />
     </div>
