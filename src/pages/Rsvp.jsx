@@ -72,6 +72,10 @@ export default function Rsvp() {
       .join("-");
   };
 
+  const buildEmailKey = (email) => {
+    return (email || "").trim().toLowerCase();
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -95,6 +99,8 @@ export default function Rsvp() {
 
     const allKeys = [mainKey, ...companionKeys];
 
+    const emailKey = buildEmailKey(formData.email);
+
     // INTERNAL DUPLICATES
     if (new Set(allKeys).size !== allKeys.length) {
       setError("Duplicate names detected in the form.");
@@ -103,6 +109,18 @@ export default function Rsvp() {
 
     try {
       setLoading(true);
+
+      // CHECK IF EMAIL ALREADY EXISTS
+      const emailRef = doc(db, "registeredEmails", emailKey);
+
+      const emailSnap = await getDoc(emailRef);
+
+      if (emailSnap.exists()) {
+        setError("This email address already submitted an RSVP.");
+
+        setLoading(false);
+        return;
+      }
 
       // CHECK IF ANY KEY ALREADY EXISTS
       for (const key of allKeys) {
@@ -164,6 +182,11 @@ export default function Rsvp() {
           createdAt: serverTimestamp(),
         });
       }
+
+      // CREATE EMAIL LOCK
+      await setDoc(doc(db, "registeredEmails", emailKey), {
+        createdAt: serverTimestamp(),
+      });
 
       setSuccess(true);
     } catch (err) {

@@ -135,7 +135,7 @@ export default function Admin() {
     doc.setFontSize(22);
     doc.setTextColor(120, 40, 60);
 
-    doc.text("Mark & Jane Wedding RSVP List", 14, 20);
+    doc.text("Luca & June Wedding RSVP List", 14, 20);
 
     // SUBTITLE
     doc.setFontSize(11);
@@ -323,12 +323,18 @@ export default function Admin() {
         <button
           onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
           disabled={currentPage === 1}
-          className="px-4 py-2 rounded-xl bg-[#f3e7cf] border border-[#b8945c] text-gray-700 disabled:opacity-70 hover:bg-[#8a533d] hover:text-white transition"
+          className={`px-4 py-2 rounded-xl border transition flex items-center gap-2
+    ${
+      currentPage === 1
+        ? "bg-gray-300 text-gray-500 border-gray-400 cursor-not-allowed opacity-70"
+        : "bg-[#f3e7cf] border-[#b8945c] text-gray-700 hover:bg-[#8a533d] hover:text-white cursor-pointer"
+    }`}
         >
+          {currentPage === 1}
           Previous
         </button>
 
-        <p className="text-sm text-gray-300">
+        <p className="text-sm text-gray-800">
           Page {currentPage} of {totalPages || 1}
         </p>
 
@@ -337,9 +343,15 @@ export default function Admin() {
             setCurrentPage((prev) => Math.min(prev + 1, totalPages))
           }
           disabled={currentPage === totalPages || totalPages === 0}
-          className="px-4 py-2 rounded-xl bg-[#f3e7cf] border border-[#b8945c] text-gray-700 disabled:opacity-70 hover:bg-[#8a533d] hover:text-white transition"
+          className={`px-4 py-2 rounded-xl border transition flex items-center gap-2
+    ${
+      currentPage === totalPages || totalPages === 0
+        ? "bg-gray-300 text-gray-500 border-gray-400 cursor-not-allowed opacity-70"
+        : "bg-[#f3e7cf] border-[#b8945c] text-gray-700 hover:bg-[#8a533d] hover:text-white cursor-pointer"
+    }`}
         >
           Next
+          {currentPage === totalPages || totalPages === 0}
         </button>
       </div>
       {showLogoutModal && (
